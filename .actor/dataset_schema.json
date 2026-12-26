@@ -1,0 +1,119 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "id": {
+      "type": "string",
+      "description": "Canonical identifier formatted as ecosystem:name (e.g. npm:express or pypi:requests)."
+    },
+    "ecosystem": {
+      "type": "string",
+      "description": "Package ecosystem: npm or pypi."
+    },
+    "name": {
+      "type": "string",
+      "description": "Normalized package name."
+    },
+    "status": {
+      "type": "string",
+      "description": "Audit status: ok, not_found, or error."
+    },
+    "requestedConstraint": {
+      "type": "string",
+      "description": "Version constraint parsed from input (or null if unspecified)."
+    },
+    "latestStable": {
+      "type": "string",
+      "description": "Latest non-prerelease, non-yanked version from registry metadata."
+    },
+    "healthScore": {
+      "type": "integer",
+      "description": "Composite supply-chain health score (0 to 100)."
+    },
+    "grade": {
+      "type": "string",
+      "description": "Letter grade (A, B, C, D, or F)."
+    },
+    "riskLevel": {
+      "type": "string",
+      "description": "Overall risk classification: low, medium, high, or critical."
+    },
+    "deprecated": {
+      "type": "boolean",
+      "description": "True when the latest version or package carries a deprecation notice."
+    },
+    "yankedVersionRequested": {
+      "type": "boolean",
+      "description": "True when the requested pinned version is marked yanked on PyPI."
+    },
+    "maintainerCount": {
+      "type": "integer",
+      "description": "Number of distinct maintainers/authors reported by the registry."
+    },
+    "daysSinceLastRelease": {
+      "type": "integer",
+      "description": "Days elapsed since the most recent stable release."
+    },
+    "typosquat": {
+      "type": "object",
+      "description": "Typosquatting similarity check ({ suspicious, riskLevel, closestTarget, distance, reasons[] })."
+    },
+    "license": {
+      "type": "object",
+      "description": "SPDX/classifier license assessment ({ raw, category, commercialConflict, reviewRequired })."
+    },
+    "upgrade": {
+      "type": "object",
+      "description": "Semver/PEP-440 lag assessment ({ lag, current, latest, command })."
+    },
+    "issues": {
+      "type": "array",
+      "description": "Machine-readable risk codes and short explanations."
+    },
+    "recommendations": {
+      "type": "array",
+      "description": "Actionable remediation steps for developers and AI coding agents."
+    },
+    "tokenOptimizedMarkdown": {
+      "type": "string",
+      "description": "Compact single-line Markdown digest for LLM context windows."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Supply-Chain Health Radar",
+      "transformation": {
+        "fields": [
+          "id",
+          "status",
+          "requestedConstraint",
+          "latestStable",
+          "healthScore",
+          "grade",
+          "riskLevel",
+          "deprecated",
+          "maintainerCount",
+          "daysSinceLastRelease",
+          "issues",
+          "recommendations"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "id": { "label": "Package", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "requestedConstraint": { "label": "Pinned", "format": "text" },
+          "latestStable": { "label": "Latest", "format": "text" },
+          "healthScore": { "label": "Score", "format": "number" },
+          "grade": { "label": "Grade", "format": "text" },
+          "riskLevel": { "label": "Risk", "format": "text" },
+          "deprecated": { "label": "Deprecated", "format": "boolean" },
+          "maintainerCount": { "label": "Maintainers", "format": "number" },
+          "daysSinceLastRelease": { "label": "Stale (d)", "format": "number" },
+          "issues": { "label": "Issues", "format": "array" },
+          "recommendations": { "label": "Fixes", "format": "array" }
+        }
+      }
+    }
+  }
+}
