@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "package-audited": {
+      "eventTitle": "Package supply-chain audit completed",
+      "eventDescription": "Charged once per audited npm or PyPI package returning health score, typosquatting check, license compliance, and upgrade guidance. Network/timeout errors are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
