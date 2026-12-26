@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-npm-pypi-supplychain-radar",
+  "title": "MCP npm & PyPI Supply-Chain Health, Typosquatting & License Radar",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that audits npm and PyPI packages (from package lists, package.json, or requirements.txt) for deprecation, staleness, yanked releases, single-maintainer bus factor, typosquatting similarity, SPDX license compliance, and Semver/PEP-440 upgrade lag.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
