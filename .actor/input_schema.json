@@ -1,0 +1,91 @@
+{
+  "title": "MCP npm & PyPI Supply-Chain Radar Input",
+  "description": "Audit npm and PyPI packages from explicit package specs, raw package.json, or PEP-508 requirements.txt for supply-chain risk, typosquatting, staleness, SPDX license conflicts, and upgrade lag.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "packages": {
+      "title": "Package List",
+      "type": "array",
+      "description": "List of packages such as 'npm:express@4.18.2', 'npm:@types/node@^20.0.0', or 'pypi:requests==2.31.0'. Bare names default to npm unless scoped or prefixed.",
+      "editor": "stringList",
+      "default": ["npm:express@4.18.2", "pypi:requests==2.31.0"],
+      "prefill": ["npm:express@4.18.2", "pypi:requests==2.31.0"]
+    },
+    "packageJson": {
+      "title": "Raw package.json (optional)",
+      "type": "string",
+      "description": "Paste the contents of a package.json file to audit its npm dependencies.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "requirementsTxt": {
+      "title": "Raw requirements.txt (optional)",
+      "type": "string",
+      "description": "Paste the contents of a Python requirements.txt (PEP-508) file to audit its PyPI dependencies.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "includeDevDependencies": {
+      "title": "Include devDependencies",
+      "type": "boolean",
+      "description": "Include package.json devDependencies when parsing packageJson.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "commercialMode": {
+      "title": "Commercial Closed-Source License Check",
+      "type": "boolean",
+      "description": "Flag strong copyleft licenses (GPL, AGPL, SSPL) as commercial conflicts.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "staleDaysThreshold": {
+      "title": "Staleness Threshold (days)",
+      "type": "integer",
+      "description": "Days since last release before flagging a package as stale.",
+      "editor": "number",
+      "minimum": 90,
+      "maximum": 3650,
+      "default": 365,
+      "prefill": 365
+    },
+    "maxPackages": {
+      "title": "Max Packages per Run",
+      "type": "integer",
+      "description": "Maximum number of deduplicated packages audited in one run.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 100,
+      "prefill": 100
+    },
+    "concurrency": {
+      "title": "Registry Concurrency",
+      "type": "integer",
+      "description": "Maximum simultaneous requests to public npm/PyPI registries.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 6,
+      "prefill": 6
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-package HTTP timeout in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 25000,
+      "default": 8000,
+      "prefill": 8000
+    },
+    "includeMarkdownSummary": {
+      "title": "Include Agent-Ready Markdown Summary",
+      "type": "boolean",
+      "description": "Include a compact tokenOptimizedMarkdown summary line for LLM context windows.",
+      "editor": "checkbox",
+      "default": true
+    }
+  }
+}
