@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "name": "apify-mcp-npm-pypi-supplychain-radar",
+  "title": "MCP npm & PyPI Supply-Chain Health, Typosquatting & License Radar",
+  "description": "Zero-browser MCP tool for auditing npm and PyPI packages from package lists, package.json, or PEP-508 requirements.txt for staleness, deprecation, yanked versions, bus factor, typosquatting similarity, SPDX license compliance, and upgrade lag.",
+  "pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "events": [
+      { "name": "actor-start", "priceUsd": 0.001 },
+      { "name": "package-audited", "priceUsd": 0.01 }
+    ]
+  },
+  "tools": [
+    {
+      "name": "audit_supply_chain",
+      "description": "Audit one or more npm/PyPI packages and return compact supply-chain health scores, typosquatting alerts, SPDX license classifications, and actionable upgrade commands.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "packages": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Package specs like 'npm:express@4.18.2' or 'pypi:requests==2.31.0'."
+          },
+          "packageJson": {
+            "type": "string",
+            "description": "Optional raw package.json text."
+          },
+          "requirementsTxt": {
+            "type": "string",
+            "description": "Optional raw PEP-508 requirements.txt text."
+          },
+          "includeDevDependencies": { "type": "boolean", "default": true },
+          "commercialMode": { "type": "boolean", "default": true },
+          "staleDaysThreshold": { "type": "integer", "default": 365 },
+          "maxPackages": { "type": "integer", "default": 100 },
+          "concurrency": { "type": "integer", "default": 6 },
+          "timeoutMs": { "type": "integer", "default": 8000 },
+          "includeMarkdownSummary": { "type": "boolean", "default": true }
+        }
+      }
+    }
+  ]
+}
