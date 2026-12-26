@@ -1,0 +1,33 @@
+{
+  "name": "apify-mcp-npm-pypi-supplychain-radar",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that audits npm and PyPI packages (from package lists, package.json, or requirements.txt) for staleness, deprecation, yanked releases, bus-factor risk, typosquatting, SPDX license conflicts, and semver/PEP-440 upgrade lag.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/supplychain-radar.test.mjs",
+    "check": "node --check src/parsers.mjs && node --check src/license-classifier.mjs && node --check src/typosquat-detector.mjs && node --check src/version-analyzer.mjs && node --check src/registry-client.mjs && node --check src/auditor.mjs && node --check src/main.mjs && node --check test/supplychain-radar.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "devsecops",
+    "supply-chain",
+    "npm",
+    "pypi",
+    "typosquatting",
+    "spdx",
+    "license-compliance",
+    "semver",
+    "pep-508",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
